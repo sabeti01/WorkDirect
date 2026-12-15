@@ -1,10 +1,26 @@
-# WorkDirect
+# WorkDirect · Direct mode launcher for ChatGPT on Windows
 
-**[Download for Windows x64](https://github.com/sabeti01/WorkDirect/releases/latest/download/WorkDirect-win-x64.zip)** · [راهنمای فارسی](README.fa.md) · [Release history](https://github.com/sabeti01/WorkDirect/releases)
+**[Download WorkDirect for Windows x64](https://github.com/sabeti01/WorkDirect/releases/latest/download/WorkDirect-win-x64.zip)**  ·  **[راهنمای فارسی و دانلود](README.fa.md)**  ·  [Release notes](https://github.com/sabeti01/WorkDirect/releases)  ·  [hosseinsabeti.ir](https://hosseinsabeti.ir/)
 
-WorkDirect opens the installed ChatGPT Windows app with a direct connection preference. Try it if ChatGPT works on your network but the desktop app keeps trying to reach a disconnected local proxy. You can leave Windows proxy settings and other apps alone.
+Does ChatGPT work in your browser while the Windows app shows **ERR_PROXY_CONNECTION_FAILED** after you disconnect a local proxy? WorkDirect gives the installed ChatGPT app a fresh start in direct mode, without changing your Windows proxy settings.
 
-![English interface showing the detected launch option](workdirect-en.png)
+The launch option covers the desktop app, including **ChatGPT Work** and the **Codex** experience inside it. WorkDirect checks how the app started. Send a message in the mode you use to verify the connection.
+
+| [Download the ZIP](https://github.com/sabeti01/WorkDirect/releases/latest/download/WorkDirect-win-x64.zip) | Windows x64 | English & فارسی | No installer |
+| --- | --- | --- | --- |
+
+<img src="workdirect-en.png" alt="WorkDirect on Windows showing ChatGPT direct launch detection and the startup setting" width="420">
+
+### Will it help on my PC?
+
+| Situation | What to expect |
+| --- | --- |
+| A local proxy was turned off and ChatGPT still tries to use it | Try direct launch if your network permits it. |
+| You want to keep proxy settings for your browser and other apps | Only the launched process and its children receive the new options. |
+| Your VPN routes all device traffic, DNS fails or the service is unavailable | The launcher cannot change those conditions. |
+| An organization requires its proxy, or your location is unsupported | Follow your organization’s rules and the service’s [availability policy](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries). |
+
+> **Before you run it** · Direct connections may reveal your IP address to services used by ChatGPT. The executable is unsigned. [Verify the download or build from source](#verify-and-build).
 
 ## First launch
 
@@ -33,9 +49,27 @@ To undo this, open WorkDirect, select **Disable launch at sign-in**, then delete
 | Launch unconfirmed | Wait for ChatGPT to finish starting and check again. A new desktop release may change process names or launch behavior. |
 | Ordinary launch desired | Quit ChatGPT fully and reopen it from the official shortcut. |
 
+## Frequently asked questions
+
+**Do I need to start WorkDirect every time I open a chat?**
+
+No. The option belongs to the running desktop process. Reopening its window keeps that process. After a full Quit, launch through WorkDirect again or use sign-in startup.
+
+**Does this replace ChatGPT or require an API key?**
+
+It launches the installed app. Sign in through ChatGPT as usual. Your account and workspace determine which features are available.
+
+**Why does direct mode show as active when a response still stalls?**
+
+The launch argument does not test DNS, authentication or long-lived WebSocket connections. Compare a short chat with a Work task, check service status and record the exact error. Repeatedly restarting the launcher will not fix a service outage.
+
+**Can I switch back?**
+
+Yes. Disable automatic startup in WorkDirect, quit ChatGPT and open the official app normally. No Windows proxy reset is necessary.
+
 ## Privacy and scope
 
-The launcher has no telemetry, server or network probes. It reads local package registration and checks ChatGPT process paths and command lines in your session using WMI. It never requests credentials, reads chat content or force-closes the app. Sign-in is opt-in and writes the WorkDirect value under the current user’s Windows Run key.
+The launcher has no telemetry, server or network probes. Selecting the creator link opens [hosseinsabeti.ir](https://hosseinsabeti.ir/) in your default browser. It reads local package registration and checks ChatGPT process paths and command lines in your session using WMI. It never requests credentials, reads chat content or force-closes the app. Sign-in is opt-in and writes the WorkDirect value under the current user’s Windows Run key.
 
 The launch option applies to the **whole desktop app**, including embedded content. Services may see your direct IP address. Only use it where direct connections are allowed. A device-wide VPN or managed network may still govern traffic. Check [supported locations](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries) before use. This utility provides no VPN, region change, entitlement, DNS repair or guarantee of availability.
 
@@ -59,4 +93,4 @@ The launcher resolves **OpenAI.Codex_2p2nqsd0c76g0** through Windows package API
 
 [Report an issue](https://github.com/sabeti01/WorkDirect/issues) with your Windows version, app version, displayed state and reproduction steps. Remove private details and do not attach tokens, chat logs or proxy credentials.
 
-Independent community project. No affiliation with or endorsement by OpenAI.
+**Created by [hosseinsabeti.ir](https://hosseinsabeti.ir/)** · Independent community project. No affiliation with or endorsement by OpenAI.

@@ -11,8 +11,9 @@ using System.Reflection;
 using System.Linq;
 using System.Text;
 using System.Runtime.InteropServices;
+[assembly:AssemblyCompany("hosseinsabeti.ir")]
 [assembly:AssemblyTitle("WorkDirect")]
-[assembly:AssemblyVersion("1.0.0.0")]
+[assembly:AssemblyVersion("1.1.0.0")]
 [assembly:AssemblyDescription("Independent direct-mode launcher for ChatGPT on Windows")]
 
 static class Launcher {
@@ -95,22 +96,24 @@ sealed class SurfaceButton:Button {
         path.AddArc(r.Right-d,r.Bottom-d,d,d,0,90);path.AddArc(r.X,r.Bottom-d,d,d,90,90);
         path.CloseFigure();return path;
     }
-    public SurfaceButton(){FlatStyle=FlatStyle.Flat;DoubleBuffered=true;Cursor=Cursors.Hand;}
+    public SurfaceButton(){FlatStyle=FlatStyle.Flat;BackColor=Color.Transparent;DoubleBuffered=true;Cursor=Cursors.Hand;}
     protected override void OnMouseEnter(EventArgs e){base.OnMouseEnter(e);hover=true;Invalidate();}
     protected override void OnMouseLeave(EventArgs e){base.OnMouseLeave(e);hover=false;Invalidate();}
     protected override void OnPaint(PaintEventArgs e){
         var g=e.Graphics;
         g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-        g.Clear(dark?Color.FromArgb(13,60,65):Color.White);
-        Color fill=primary?(Enabled?(hover?Color.FromArgb(0,93,76):Color.FromArgb(0,117,95)):Color.FromArgb(92,126,126)):
-            dark?(hover?Color.FromArgb(58,87,98):Color.FromArgb(36,63,78)):
-            (hover&&Enabled?Color.FromArgb(222,239,235):Color.FromArgb(237,242,244));
-        using(var path=Round(new RectangleF(0,0,Width-1,Height-1),Height*.47f))
-        using(var brush=new SolidBrush(fill)){
+        if(!dark)g.Clear(Color.White);
+        Color fill=primary?(Enabled?(hover?Color.FromArgb(35,69,123):Color.FromArgb(22,46,87)):Color.FromArgb(87,109,141)):
+            dark?(hover?Color.White:Color.FromArgb(245,249,255)):
+            (hover&&Enabled?Color.FromArgb(222,233,251):Color.FromArgb(239,244,251));
+        using(var path=Round(new RectangleF(1,1,Width-3,Height-3),Height*.65f))
+        using(var brush=new System.Drawing.Drawing2D.LinearGradientBrush(ClientRectangle,
+              primary && Enabled?Color.FromArgb(54,91,151):fill,fill,75f)){
             g.FillPath(brush,path);
-            if(Focused && ShowFocusCues)using(var pen=new Pen(Color.FromArgb(65,201,175),4))g.DrawPath(pen,path);
+            using(var pen=new Pen(dark?Color.White:primary?fill:Color.FromArgb(216,226,240)))g.DrawPath(pen,path);
+            if(Focused && ShowFocusCues)using(var pen=new Pen(Color.FromArgb(109,171,255),3))g.DrawPath(pen,path);
         }
-        TextRenderer.DrawText(g,Text,Font,ClientRectangle,primary||dark?Color.White:Color.FromArgb(46,71,82),
+        TextRenderer.DrawText(g,Text,Font,ClientRectangle,primary?Color.White:Color.FromArgb(34,58,98),
             TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.NoPrefix|TextFormatFlags.SingleLine);
     }
 }
@@ -119,7 +122,7 @@ sealed class PanelForm:Form {
     bool busy;
     readonly Label state=new Label(), detail=new Label(), note=new Label();
     readonly SurfaceButton go=new SurfaceButton{primary=true}, language=new SurfaceButton{dark=true}, startup=new SurfaceButton();
-    readonly Color ink=Color.FromArgb(16,39,55), teal=Color.FromArgb(0,107,91);
+    readonly Color ink=Color.FromArgb(19,39,73), accent=Color.FromArgb(51,85,141);
     readonly Label section=new Label();
     string T(string en,string ir){return fa?ir:en;}
     static string Typeface(params string[] names){
@@ -136,44 +139,90 @@ sealed class PanelForm:Form {
         if(label!=null){label.BackColor=Color.Transparent;label.TextAlign=ContentAlignment.MiddleLeft;}
         Controls.Add(c);
     }
+    readonly Label byline=new Label();
+    readonly LinkLabel creator=new LinkLabel();
+    // Offset bands follow the same curve as the surface catches the light.
+    static void PaintGlass(Graphics g){
+        using(var sky=new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(0,0,476,232),Color.White,Color.White,17f)){
+            sky.InterpolationColors=new System.Drawing.Drawing2D.ColorBlend {
+                Positions=new float[]{0,.17f,.29f,.42f,.56f,.76f,.87f,1},
+                Colors=new[]{0x94abc5,0xdbeafa,0xb6cbe2,0xe3f1ff,0xa0b7d2,0xe3f2ff,0xc0d4ed,0xe8f5ff}
+                    .Select(x=>Color.FromArgb(x>>16,x>>8&255,x&255)).ToArray()
+            };
+            g.FillRectangle(sky,0,0,476,230);
+        }
+        // Each row describes a feathered highlight or shadow in the curved glass.
+        int[,] bands={
+            {-46,22,0x7190af,90},{-29,9,0xffffff,171},{-26,3,0xf4ffff,160},
+            {-12,12,0x627c9f,95},{0,6,0xeaf9ff,228},{1,2,0xffffff,244},
+            {12,14,0x445c7b,132},{23,5,0x769aca,170},{26,2,0xb4e3ff,208},
+            {34,18,0x657e9e,101},{53,12,0xdbeeff,214},{55,3,0xffffff,255},
+            {64,7,0x50709a,190},{78,22,0x8fa6c3,163},{99,12,0xe7fbff,241},
+            {108,3,0xffffff,214},{116,9,0x7087aa,156},{142,24,0xa1b7df,205},
+            {156,12,0xafd9ff,168},{165,10,0xc2ffff,192},{176,10,0xffedde,124},
+            {188,12,0xf5cce6,144},{200,14,0xc5c5ee,122}
+        };
+        var saved=g.Save();
+        g.SetClip(new Rectangle(0,0,476,230));
+        for(int i=0;i<bands.GetLength(0);i++){
+            int x=224+bands[i,0], width=bands[i,1], rgb=bands[i,2];
+            for(int j=10;j>=1;j--){
+                using(var pen=new Pen(Color.FromArgb(Math.Max(1,bands[i,3]*(12-j)/55),rgb>>16,rgb>>8&255,rgb&255),width*j*.24f))
+                    g.DrawBezier(pen,x,-5,x+11,63,x+80,175,x+237,239);
+            }
+        }
+        g.Restore(saved);
+        using(var fade=new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(0,110,476,121),Color.FromArgb(0,235,242,251),Color.FromArgb(235,242,251),90f))
+            g.FillRectangle(fade,0,110,476,121);
+    }
     protected override void OnPaint(PaintEventArgs e){
         base.OnPaint(e);
         var g=e.Graphics;
-        g.ScaleTransform(ClientSize.Width/476f,ClientSize.Height/510f);
+        g.ScaleTransform(ClientSize.Width/476f,ClientSize.Height/568f);
         g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-        using(var fill=new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(0,0,476,126),ink,Color.FromArgb(12,65,68),10f))
-            g.FillRectangle(fill,0,0,476,126);
-        using(var wire=new Pen(Color.FromArgb(45,99,228,192),1.2f)){
-            for(int i=0;i<8;i++)g.DrawBezier(wire,182,121+i*4,291,122-i*5,270,12+i*4,490,93+i*4);
-        }
-        using(var tile=SurfaceButton.Round(new RectangleF(28,27,48,48),26))
-        using(var mint=new SolidBrush(Color.FromArgb(117,237,196)))g.FillPath(mint,tile);
-        using(var p=new Pen(ink,4)){
+        PaintGlass(g);
+        using(var tile=SurfaceButton.Round(new RectangleF(30,40,52,52),30))
+        using(var navy=new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(30,40,52,52),Color.FromArgb(68,107,168),ink,60f))g.FillPath(navy,tile);
+        using(var p=new Pen(Color.White,4)){
             p.StartCap=p.EndCap=System.Drawing.Drawing2D.LineCap.Round;
             p.LineJoin=System.Drawing.Drawing2D.LineJoin.Round;
-            g.DrawLines(p,new[]{new Point(38,45),new Point(45,60),new Point(52,46),new Point(59,60),new Point(66,41)});
+            g.DrawLines(p,new[]{new Point(41,60),new Point(49,75),new Point(56,60),new Point(63,75),new Point(71,56)});
         }
-        using(var card=SurfaceButton.Round(new RectangleF(18,99,440,327),38)){
-            g.FillPath(Brushes.White,card);
-            using(var border=new Pen(Color.FromArgb(220,230,232)))g.DrawPath(border,card);
+        for(int i=8;i>0;i--)
+            using(var path=SurfaceButton.Round(new RectangleF(18-i,126-i,440+2*i,329+2*i),50))
+            using(var shadow=new SolidBrush(Color.FromArgb(4,45,73,125)))g.FillPath(shadow,path);
+        using(var card=SurfaceButton.Round(new RectangleF(18,121,440,329),48)){
+            using(var glass=new SolidBrush(Color.FromArgb(243,255,255,255)))g.FillPath(glass,card);
+            g.DrawPath(Pens.White,card);
         }
-        using(var line=new Pen(Color.FromArgb(225,234,236)))g.DrawLine(line,43,163,433,163);
+        using(var line=new Pen(Color.FromArgb(219,229,242)))g.DrawLine(line,41,182,435,182);
     }
     public PanelForm(bool auto) {
         Text="WorkDirect"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         DoubleBuffered=true;
         AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
-        ClientSize=new Size(476,510); FormBorderStyle=FormBorderStyle.FixedSingle;
-        MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;BackColor=Color.FromArgb(242,246,247);
+        ClientSize=new Size(476,568); FormBorderStyle=FormBorderStyle.FixedSingle;
+        MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;BackColor=Color.FromArgb(235,242,251);
         var logo=new Label{Text="WorkDirect"};
-        Add(logo,86,28,232,46,19,true);logo.ForeColor=Color.White;logo.Font=new Font("Segoe UI",18,FontStyle.Bold);
-        Add(language,358,32,89,37,11);
-        Add(section,39,112,397,43,11);section.ForeColor=teal;
-        Add(state,39,173,397,48,19,true);
-        Add(detail,39,221,397,72,11.5f); detail.ForeColor=Color.FromArgb(66,88,102);
-        Add(go,40,303,396,51,13);
-        Add(startup,40,364,396,43,11);
-        Add(note,29,433,418,67,10);note.ForeColor=Color.FromArgb(70,91,104);
+        Add(logo,91,33,238,44,19,true);logo.Font=new Font("Segoe UI",19,FontStyle.Bold);
+        var version=new Label{Text="WINDOWS     /     V1.1.0"};
+        Add(version,96,72,200,22,9);version.Font=new Font("Segoe UI",8,FontStyle.Bold);
+        Add(language,358,46,89,39,11);
+        Add(section,39,131,397,43,11);section.ForeColor=accent;
+        Add(state,39,189,397,48,19,true);
+        Add(detail,39,238,397,74,11.5f); detail.ForeColor=Color.FromArgb(63,83,115);
+        Add(go,39,322,398,53,13);
+        Add(startup,39,383,398,47,11);
+        Add(note,30,458,416,60,10);note.ForeColor=Color.FromArgb(64,84,114);
+        Add(byline,31,521,181,31,10);byline.ForeColor=accent;
+        Add(creator,218,521,226,31,10);
+        creator.Text="hosseinsabeti.ir";creator.LinkColor=ink;creator.TextAlign=ContentAlignment.MiddleRight;
+        creator.Font=new Font("Segoe UI",10,FontStyle.Bold);
+        creator.LinkBehavior=LinkBehavior.HoverUnderline;
+        creator.LinkClicked+=delegate{
+            try{Process.Start(new ProcessStartInfo("https://hosseinsabeti.ir/"){UseShellExecute=true});}
+            catch{MessageBox.Show("https://hosseinsabeti.ir/");}
+        };
         AcceptButton=go;
         language.Click+=delegate{fa=!fa;RefreshState(false,false);};
         go.Click+=delegate{RefreshState(true,false);};
@@ -188,10 +237,13 @@ sealed class PanelForm:Form {
         if(busy)return;
         busy=true;
         go.Enabled=startup.Enabled=language.Enabled=false;
+        if(launch)startup.Text=T("Checking startup…","بررسی اجرای خودکار…");
         language.Text=T("فارسی","English");
-        section.Text=T("ChatGPT   /   Windows","تنظیمات اجرای چت‌جی‌پی‌تی");foreach(Label l in new[]{state,detail,note,section})l.RightToLeft=fa?RightToLeft.Yes:RightToLeft.No;
+        byline.Text=T("Created by","سازنده");int edge=ClientSize.Width*31/476;byline.Left=fa?ClientSize.Width-edge-byline.Width:edge;byline.TextAlign=fa?ContentAlignment.MiddleRight:ContentAlignment.MiddleLeft;
+        creator.Left=fa?edge:ClientSize.Width-edge-creator.Width;creator.TextAlign=fa?ContentAlignment.MiddleLeft:ContentAlignment.MiddleRight;
+        section.Text=T("ChatGPT launch status","وضعیت اجرای چت‌جی‌پی‌تی");foreach(Label l in new[]{state,detail,note,section})l.RightToLeft=fa?RightToLeft.Yes:RightToLeft.No;
         state.Text=T("Checking ChatGPT…","در حال بررسی برنامه…");
-        detail.Text=launch?T("If ChatGPT is open, finish your work and choose Quit. Waiting up to five minutes.","اگر برنامه باز است، کارتان را ذخیره کنید و Quit را بزنید. تا پنج دقیقه منتظر می‌مانیم."):"";
+        detail.Text=launch?T("If ChatGPT is open, finish your work and choose Quit. Waiting up to five minutes.","کارتان را ذخیره کنید و از منوی برنامه گزینهٔ خروج را بزنید. تا پنج دقیقه منتظر می‌مانیم."):"";
         go.Text=T("Please wait","لطفاً صبر کنید");
         note.Text=T("Direct mode skips the system proxy where supported. Services may see your IP. Connectivity can vary.","در حالت مستقیم ممکن است سرویس‌ها آدرس IP شما را ببینند. تنظیمات پروکسی ویندوز تغییر نمی‌کند.");
         try {
@@ -233,7 +285,7 @@ sealed class PanelForm:Form {
             bool old=Launcher.Legacy();
             string cmd=Launcher.StartupCommand();
             startup.Enabled=cmd==Launcher.Command || (!old && cmd==null);
-            startup.Text=old && cmd!=Launcher.Command?T("Direct shortcut already in Startup","میان‌بر قبلی در شروع ویندوز وجود دارد"):cmd==Launcher.Command?T("Disable launch at sign-in","لغو اجرا هنگام ورود به ویندوز"):cmd!=null?T("Another WorkDirect entry exists","ورودی دیگری از WorkDirect موجود است"):T("Launch at Windows sign-in","اجرا هنگام ورود به ویندوز");
+            startup.Text=old && cmd!=Launcher.Command?T("Direct shortcut already in Startup","میان‌بر اجرای مستقیم در ویندوز ثبت شده"):cmd==Launcher.Command?T("Disable launch at sign-in","لغو اجرا هنگام ورود به ویندوز"):cmd!=null?T("Another WorkDirect entry exists","ورودی دیگری از WorkDirect موجود است"):T("Launch at Windows sign-in","اجرا هنگام ورود به ویندوز");
         } catch {
             state.Text=T("Could not verify launch","امکان تأیید اجرا وجود ندارد");
             detail.Text=T("Check ChatGPT and Windows process access. No running app was forced to close.","وضعیت برنامه و دسترسی ویندوز را بررسی کنید. هیچ برنامه‌ای به اجبار بسته نشد.");
