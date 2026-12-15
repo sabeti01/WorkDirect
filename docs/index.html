@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf2ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="WorkDirect Mobile for iPhone and Android. Check browser reachability and open ChatGPT. راهنمای فارسی و بررسی دسترسی به چت جی پی تی">
+<meta name="referrer" content="no-referrer">
+<title>WorkDirect Mobile · Android &amp; iPhone</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main>
+<header dir="ltr"><img width="46" height="46" alt="" src="./icon-192.png"><strong>WorkDirect</strong><button id="lang">فارسی</button></header>
+<section>
+<div class="brand" dir="ltr"><span>WorkDirect Mobile</span><span id="led"></span></div>
+<div role="status" aria-live="polite"><h1 id="headline">Check access to ChatGPT</h1>
+<p id="message">Check if this browser can reach chatgpt.com. Your account and Work session are not tested.</p></div>
+<a class="cta" id="open" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+<button id="test">Check connection</button>
+</section>
+<p id="scope">This web app uses your existing network. It cannot change the ChatGPT app’s proxy or VPN.</p>
+<details id="install"><summary id="how">Add to Home Screen</summary>
+<button id="prompt" hidden>Install</button><p id="ios"></p><p id="android"></p></details>
+<details><summary id="tips">What does the check mean?</summary>
+<p id="help"></p><a id="status" href="https://status.openai.com/" target="_blank" rel="noopener noreferrer">Service status ↗</a></details>
+<footer dir="ltr"><a href="https://hosseinsabeti.ir/">hosseinsabeti.ir</a><a href="https://github.com/sabeti01/WorkDirect">GitHub ↗</a></footer>
+</main></body></html>
