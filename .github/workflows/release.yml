@@ -1,0 +1,34 @@
+name: Publish WorkDirect 1.2
+on:
+  push:
+    tags: ['v1.2.0']
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.repository == 'sabeti01/WorkDirect'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate launchers and package downloads
+        run: |
+          set -eu
+          sh desktop/test.sh
+          node --check docs/app.js
+          node --check docs/sw.js
+          test -x desktop/WorkDirect-macOS.command
+          test -x desktop/WorkDirect-linux.sh
+          zip -j WorkDirect-linux.zip desktop/WorkDirect-linux.sh desktop/README.md
+          zip -j WorkDirect-macOS.zip desktop/WorkDirect-macOS.command desktop/README.md
+          zip -j WorkDirect-mobile-web.zip docs/*.png docs/*.js docs/*.html docs/*.css docs/*.webmanifest
+          curl --fail --location --retry 3 -o WorkDirect-win-x64.zip https://github.com/sabeti01/WorkDirect/releases/download/v1.1.0/WorkDirect-win-x64.zip
+          echo '803a91085d1bbb1f3d2176db77ce822f7c43e1c4c3eac2c82a383e8477bf0217  WorkDirect-win-x64.zip' | sha256sum -c -
+          for z in WorkDirect-*.zip; do unzip -t "$z"; done
+          sha256sum WorkDirect-*.zip > SHA256SUMS.txt
+      - name: Publish tagged assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.2.0 --verify-tag --latest --title 'WorkDirect 1.2 · Linux, macOS, Android & iPhone web app' --notes-file desktop/release.md WorkDirect-*.zip SHA256SUMS.txt

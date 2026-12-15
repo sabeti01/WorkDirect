@@ -1,12 +1,15 @@
 name: Desktop checks
-on: [push]
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/test.yml']
 permissions:
   contents: read
 jobs:
   desktop:
     strategy:
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        os: [macos-15, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
