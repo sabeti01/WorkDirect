@@ -1,6 +1,24 @@
-# دانلود WorkDirect برای ویندوز | اجرای مستقیم ChatGPT و بررسی خطای پروکسی
+# دانلود WorkDirect برای ویندوز، مک، لینوکس، اندروید و آیفون
 
-**[دانلود رایگان نسخهٔ ویندوز ۶۴ بیتی](https://github.com/sabeti01/WorkDirect/releases/latest/download/WorkDirect-win-x64.zip)**  ·  [راهنمای انگلیسی](README.md)  ·  [تاریخچهٔ نسخه‌ها](https://github.com/sabeti01/WorkDirect/releases)  ·  [سازنده](https://hosseinsabeti.ir/)
+**[باز کردن نسخهٔ موبایل](https://sabeti01.github.io/WorkDirect/)** · [English](README.md) · [تمام دانلودها](https://github.com/sabeti01/WorkDirect/releases/tag/v1.2.0) · [سازنده](https://hosseinsabeti.ir/)
+
+| دستگاه | دانلود یا نصب | کاربرد |
+| --- | --- | --- |
+| ویندوز ۶۴ بیتی | [دانلود ویندوز](https://github.com/sabeti01/WorkDirect/releases/download/v1.1.0/WorkDirect-win-x64.zip) | اجرای برنامهٔ ویندوز با گزینهٔ اتصال مستقیم و شروع خودکار |
+| مک | [دانلود مک](https://github.com/sabeti01/WorkDirect/releases/download/v1.2.0/WorkDirect-macOS.zip) | اسکریپت آزمایشی برای نسخهٔ سازگار برنامهٔ جدید ChatGPT |
+| لینوکس | [دانلود لینوکس](https://github.com/sabeti01/WorkDirect/releases/download/v1.2.0/WorkDirect-linux.zip) | اجرای وب‌سایت در پنجره و نمایهٔ جداگانهٔ مرورگر |
+| اندروید | [نصب از کروم](https://sabeti01.github.io/WorkDirect/) | از منوی سه‌نقطه Add to Home screen را انتخاب کنید. |
+| آیفون و آیپد | [نصب از سافاری](https://sabeti01.github.io/WorkDirect/) | از Share گزینهٔ Add to Home Screen و سپس Add را بزنید. |
+
+[راهنمای گام‌به‌گام مک و لینوکس](desktop/README.md)
+
+## روش استفاده در گوشی
+
+برای بررسی دسترسی مرورگر، «بررسی اتصال» را بزنید. مرورگر بدون ارسال کوکی به سایت ChatGPT درخواست می‌فرستد. حتی صفحهٔ خطا هم می‌تواند پاسخ بدهد. برای اطمینان «باز کردن ChatGPT» را بزنید و در گفت‌وگوی خودتان یک پیام بفرستید.
+
+این نسخه وب‌اپ است و تنظیمات پروکسی برنامهٔ اصلی یا VPN گوشی را تغییر نمی‌دهد. راهنما پس از بارگذاری اولیه به‌صورت آفلاین هم در دسترس است. چت به اینترنت نیاز دارد. فایل ZIP وب برای میزبانی روی سرور است و برای نصب روی گوشی کافی است لینک بالا را باز کنید.
+
+## اجرای مستقیم ChatGPT در ویندوز
 
 اگر ChatGPT در مرورگر جواب می‌دهد اما برنامهٔ ویندوز بعد از قطع پروکسی با خطای **ERR_PROXY_CONNECTION_FAILED** روبه‌رو می‌شود، ممکن است برنامه هنوز به پروکسی خاموش‌شده وصل شود. WorkDirect برنامهٔ اصلی را با گزینهٔ اتصال مستقیم اجرا می‌کند و تنظیمات پروکسی ویندوز و مرورگر را دست‌نخورده نگه می‌دارد.
 

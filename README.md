@@ -1,6 +1,26 @@
-# WorkDirect · Direct mode launcher for ChatGPT on Windows
+# WorkDirect for Windows, macOS, Linux, Android and iPhone
 
-**[Download WorkDirect for Windows x64](https://github.com/sabeti01/WorkDirect/releases/latest/download/WorkDirect-win-x64.zip)**  ·  **[راهنمای فارسی و دانلود](README.fa.md)**  ·  [Release notes](https://github.com/sabeti01/WorkDirect/releases)  ·  [hosseinsabeti.ir](https://hosseinsabeti.ir/)
+**[Open the mobile app](https://sabeti01.github.io/WorkDirect/)** · [راهنمای فارسی](README.fa.md) · [Downloads and checksums](https://github.com/sabeti01/WorkDirect/releases/tag/v1.2.0) · [hosseinsabeti.ir](https://hosseinsabeti.ir/)
+
+Choose your platform. Desktop launchers request direct mode without changing the system proxy. The mobile app checks browser reachability and opens ChatGPT with your current network settings.
+
+| Device | Get WorkDirect | How it works |
+| --- | --- | --- |
+| Windows x64 | [Windows ZIP](https://github.com/sabeti01/WorkDirect/releases/download/v1.1.0/WorkDirect-win-x64.zip) | Windows 1.1 launcher with direct flag detection and optional sign-in startup |
+| macOS | [macOS ZIP](https://github.com/sabeti01/WorkDirect/releases/download/v1.2.0/WorkDirect-macOS.zip) | Experimental .command script for a compatible new ChatGPT desktop app |
+| Linux | [Linux ZIP](https://github.com/sabeti01/WorkDirect/releases/download/v1.2.0/WorkDirect-linux.zip) | ChatGPT Web in a dedicated Chromium profile |
+| Android | [Install from Chrome](https://sabeti01.github.io/WorkDirect/) | Open the ⋮ menu and choose **Add to Home screen** |
+| iPhone & iPad | [Install from Safari](https://sabeti01.github.io/WorkDirect/) | Tap **Share → Add to Home Screen → Add** |
+
+[macOS and Linux instructions](desktop/README.md) · [Windows setup](#first-launch)
+
+### On a phone
+
+Tap **Check connection** to send a cookie-free HEAD request to chatgpt.com. Any browser response, including an error page, can produce a positive result. Tap **Open ChatGPT** to use the official service. Send a message to verify your session. No login or private data is entered into WorkDirect.
+
+The installable web app cannot change another app’s proxy, turn off VPN routing or unlock a workspace. It stores a language preference and caches its own interface for offline help. ChatGPT requires internet access. The mobile web ZIP is for HTTPS self-hosting. Phone users should use the live link above.
+
+## Windows desktop launcher
 
 Does ChatGPT work in your browser while the Windows app shows **ERR_PROXY_CONNECTION_FAILED** after you disconnect a local proxy? WorkDirect gives the installed ChatGPT app a fresh start in direct mode, without changing your Windows proxy settings.
 
